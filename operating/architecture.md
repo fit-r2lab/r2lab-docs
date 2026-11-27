@@ -5,7 +5,8 @@ title: Architecture
 # Architecture
 
 The testbed infrastructure runs on 3 boxes. On each of them, `run-updates`
-follows the git repos and redeploys what has changed.
+follows the git repos every 5 minutes, and redeploys what has changed (see
+[](../developer/auto-update.md)).
 
 ## `faraday.inria.fr`
 
@@ -40,7 +41,8 @@ The API, and its database.
 
 | service | role | details |
 |---|---|---|
-| `r2lab-api` | users, slices, ssh keys, leases and node availability | [](api.md) |
+| `caddy` | HTTPS on port 443, reverse proxy to `r2lab-api` | [](api.md) |
+| `r2lab-api` | users, slices, ssh keys, leases and node availability; listens on local port 9999 | [](api.md) |
 | PostgreSQL | the database behind the API | [](api.md) |
 | `r2lab-backup.timer` | hourly dump of the database | [](api.md) |
 | `backups-rotate.timer` | rotation of these dumps, twice a day | [](api.md) |

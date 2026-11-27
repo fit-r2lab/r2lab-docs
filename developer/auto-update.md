@@ -10,9 +10,17 @@ title: Auto-update
 ## updates
 
 * every piece of code that might be of interest to either the infra (or the nodes, btw) is kept in a git repository `r2lab-embedded`
-* this contains `services/run-updates.sh` and related systemd unit files (service, timer), that run hourly on faraday, r2lab and r2labapi (and on distrait, for `r2lab-embedded` only)
+* this contains `services/run-updates.sh` and related systemd unit files (service, timer), that run every 5 minutes on faraday, r2lab and r2labapi (and on distrait, for `r2lab-embedded` only)
 * for each git repo listed for the host in `services/hosts/`, it follows the upstream branch, and when that has changed it runs the repo's own `deploy/update.sh`, which builds and restarts what needs to be
 * each of these repos also keeps its systemd unit files in its `deploy/` folder, installed with `systemctl link`
+
+## troubleshooting
+
+To see what the latest runs have done, log into the box in question, and
+
+```bash
+journalctl -u run-updates.service --since '10 minute ago'
+```
 
 ## where are the repos cloned
 

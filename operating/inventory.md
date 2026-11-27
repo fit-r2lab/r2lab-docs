@@ -169,13 +169,13 @@ git add boxes.yaml
 git commit -m "replaced node 27 in slot 27 with node 42"
 git push
 # nothing else to do: run-updates on faraday and on the preplab
-# catches the push within 10 minutes, and calls deploy/update.sh,
+# catches the push within 5 minutes, and calls deploy/update.sh,
 # that installs the files and restarts the services
 ```
 
 :::{important} About propagation
 The new configuration is applied by `run-updates` on each box, which runs every
-10 minutes, and `dnsmasq` may take a bit longer to settle; so please be patient.
+5 minutes, and `dnsmasq` may take a bit longer to settle; so please be patient.
 :::
 
 ### The `list` command
