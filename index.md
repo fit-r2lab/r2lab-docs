@@ -7,7 +7,7 @@ title: R2lab documentation
 R2lab is an open wireless testbed hosted by Inria in Sophia Antipolis, in an
 anechoic chamber. Pick the guide that matches what you want to do.
 
-::::{grid} 1 1 3 3
+::::{grid} 1 1 2 2
 
 :::{card} User guide
 :link: /user
@@ -19,8 +19,7 @@ tools and `nepi-ng` tutorials.
 :::{card} Operating guide
 :link: /operating
 
-Running the testbed day to day: architecture, services, images and
-hardware notes.
+Running the testbed day to day: architecture, services and images.
 :::
 
 :::{card} Developer guide
@@ -28,5 +27,11 @@ hardware notes.
 
 The software components - `rhubarbe`, the API, the sidecar, the website - and
 how to hack on them.
+:::
+
+:::{card} Hardware guide
+:link: /hardware
+
+The anechoic chamber, the nodes, the radio equipment and the wiring.
 :::
 ::::

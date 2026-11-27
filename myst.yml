@@ -29,16 +29,14 @@ project:
     - file: operating/index.md
       children:
         - file: operating/architecture.md
-          children:
-            - file: operating/sources-of-truth.md
-            - file: operating/inventory.md
-            - file: operating/monitoring.md
-            - file: operating/sidecar.md
-            - file: operating/api.md
-            - file: operating/nightly.md
-            - file: operating/frisbee-images.md
-            - file: operating/docker-images.md
-        - file: operating/hardware.md
+        - file: operating/sources-of-truth.md
+        - file: operating/inventory.md
+        - file: operating/sidecar.md
+        - file: operating/monitoring.md
+        - file: operating/api.md
+        - file: operating/nightly.md
+        - file: operating/frisbee-images.md
+        - file: operating/docker-images.md
     - file: developer/index.md
       children:
         - file: developer/repos.md
@@ -58,6 +56,9 @@ project:
             - file: developer/repos/r2lab-misc.md
             - file: developer/repos/r2lab-demos.md
             - file: developer/repos/r2lab-docs.md
+    - file: hardware/index.md
+      children:
+        - file: hardware/notes.md
 site:
   template: https://github.com/flotpython/myst-theme/releases/download/custom/book-theme.zip
   title: R2lab docs
@@ -74,3 +75,5 @@ site:
       url: /operating
     - title: Developer
       url: /developer
+    - title: Hardware
+      url: /hardware
