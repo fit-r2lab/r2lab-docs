@@ -239,7 +239,7 @@ scheduler.list(details=True)
 
 `Scheduler.list()` uses some symbols in the hope to provide meaningful
 information in a condensed way, you [can refer to this
-page](http://nepi-ng.inria.fr/asynciojobs/README.html#inspecting-scheduler-and-results-scheduler-list)
+page](https://asynciojobs.readthedocs.io/en/main/README.html#inspecting-scheduler-and-results-scheduler-list)
 to see the meaning of the different symbols, but in a nutshell:
 
 * `⚠` : critical
@@ -369,7 +369,7 @@ library comes with a `Service` class, that leverages the now general
 availability of `systemd` on all the major linux distributions, as an attempt to provide easier and more robust path.
 
 Please see [the Service class
-documentation](https://apssh.readthedocs.io/en/latest/API.html?highlight=service#module-apssh.service)
+documentation](https://apssh.readthedocs.io/en/main/API.html#module-apssh.service)
 for more details.
 :::::
 

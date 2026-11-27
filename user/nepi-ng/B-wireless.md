@@ -202,7 +202,7 @@ fit01:turn-off-wireless: shutting down device intel
 About that last point, note that other types of formatters are
   available, that will let you store output in a given directory, and
   in files named after each individual hostname. See [this
-  page](http://apssh.readthedocs.io/en/latest/API.html#module-apssh.formatters)
+  page](https://apssh.readthedocs.io/en/main/API.html#module-apssh.formatters)
   for more info on other available formatters.
 
 ### B2: The code
@@ -353,12 +353,12 @@ The B3 scenario
 
 :::{div}
 :class: text-right
-{download}`⬇ Download B3-wireless.sh <B-wireless/B3-wireless.sh>`
+{download}`⬇ Download the B3 shell script <B-wireless/B3-wireless.sh>`
 :::
 
 ```{literalinclude} B-wireless/B3-wireless.sh
 :language: bash
-:caption: B3-wireless.sh
+:caption: "`B3-wireless.sh`"
 ```
 
 ### B3: Sample output
@@ -528,7 +528,7 @@ We now know how to:
 
 * obtain remote outputs using alternate formats, using
   e.g. `TimeColonFormatter`; see [this
-  page](http://apssh.readthedocs.io/en/latest/API.html#module-apssh.formatters)
+  page](https://apssh.readthedocs.io/en/main/API.html#module-apssh.formatters)
   for more info on other available formatters;
 
 * run infinite jobs, that will get properly terminated when all the

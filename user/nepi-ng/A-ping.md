@@ -301,7 +301,7 @@ From within a jupyter notebook, and provided the `graphviz` python
 package is installed, you can use `Scheduler.graph()` to create and
 display a `graphviz.Digraph` natively, with no intermediary `dot`
 file. See the
-[asynciojobs documentation](http://asynciojobs.readthedocs.io/en/latest/README.html#visualization-in-a-notebook-scheduler-graph).
+[asynciojobs documentation](https://asynciojobs.readthedocs.io/en/main/README.html#visualization-in-a-notebook-scheduler-graph).
 :::
 
 :::{div}

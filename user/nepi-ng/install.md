@@ -24,9 +24,9 @@ detailed instructions for installing them. You will also find a more
 complete documentation on these 2 tools below :
 
 * [the asynciojobs documentation](http://asynciojobs.readthedocs.io/)
-  including [its API reference](http://asynciojobs.readthedocs.io/en/latest/API.html)
+  including [its API reference](https://asynciojobs.readthedocs.io/en/main/API.html)
 * [the apssh documentation](http://apssh.readthedocs.io/)
-  including [its API reference](http://apssh.readthedocs.io/en/latest/API.html)
+  including [its API reference](https://apssh.readthedocs.io/en/main/API.html)
 
 ### Terminal-based
 

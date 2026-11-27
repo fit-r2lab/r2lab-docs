@@ -70,7 +70,7 @@ Here are the outputs obtained with `--max 4`. As you can see on these
 figures, the only difference between both strategies is the addition
 of one `required` relationship per ping job. This is what the
 `Sequence` object is only about, [see more details on `Sequence`
-in its own documentation](http://nepi-ng.inria.fr/asynciojobs/API.html#module-asynciojobs.sequence).
+in its own documentation](https://asynciojobs.readthedocs.io/en/main/API.html#module-asynciojobs.sequence).
 
 ```{figure} real-scale/multi-ping-seq-4.png
 :width: 90%

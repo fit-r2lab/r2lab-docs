@@ -320,7 +320,7 @@ pip3 install r2lab
 
 This library is designed to be, and hopefully to stay, very small;
 in this example we just use convenience functions like `r2lab_hostname`
-that lets us compute the [hostname for one of the nodes from a variety of inputs](http://r2lab.readthedocs.io/en/latest/API.html#r2lab.utils.r2lab_hostname),
+that lets us compute the [hostname for one of the nodes from a variety of inputs](https://r2lab.readthedocs.io/en/main/API.html#r2lab.utils.r2lab_hostname),
 that can be either `int` or `bytes` or `str`.
 
 This mostly is convenient to avoid ending up with hostname like `fit1`
@@ -409,7 +409,7 @@ function that accepts a scheduler in argument, an returns a decorated scheduler 
 for example, check for the lease before running the incoming scheduler.
 
 A more detailed introduction to nested schedulers can be found
-[in the asynciojobs documentation](http://asynciojobs.readthedocs.io/en/latest/README.html#nesting-schedulers).
+[in the asynciojobs documentation](https://asynciojobs.readthedocs.io/en/main/README.html#nesting-schedulers).
 
 So in this example we create a script that behaves exactly like in D3,
 but using a nested scheduler to provide for more modularity.
@@ -483,7 +483,7 @@ writing a real scale experiment, including features like:
 
 ### Next
 
-Let us move to [the next tutorial](https://r2lab.inria.fr/troubleshooting.md)
+Let us move to [the next tutorial](troubleshooting.md)
 for some guidelines and troubleshooting tips.
 :::::
 
