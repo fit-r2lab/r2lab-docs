@@ -9,7 +9,8 @@ users, slices, leases, and registrations. The code is in
 <https://github.com/fit-r2lab/r2lab-api>; it is built with FastAPI + SQLModel +
 PostgreSQL.
 
-For database backups and upgrades, see [the operating guide](../../operating/api.md).
+For authentication, day-to-day operations, database backups and upgrades, see
+[the operating guide](../../operating/api.md).
 
 ## Development
 
@@ -22,7 +23,7 @@ alembic upgrade head
 uvicorn r2lab_api.app:app --reload --port 9999
 ```
 
-API docs at http://localhost:9999/docs
+API docs at <https://r2labapi.inria.fr/docs>
 
 ## Tests
 
@@ -50,19 +51,6 @@ This installs PostgreSQL, Python, creates the venv, restores the
 database, and enables the systemd services.
 
 After setup, review and adjust `/root/r2lab-api/.env` (see `.env.example` for reference).
-
-### Day-to-day operations
-
-```bash
-# Service status
-systemctl status r2lab-api
-
-# Follow logs
-journalctl -u r2lab-api -f
-
-# Restart after a config change
-systemctl restart r2lab-api
-```
 
 ### Deploying code updates
 
