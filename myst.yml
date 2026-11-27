@@ -32,6 +32,8 @@ project:
           children:
             - file: operating/sources-of-truth.md
             - file: operating/inventory.md
+            - file: operating/monitoring.md
+            - file: operating/sidecar.md
             - file: operating/api.md
             - file: operating/nightly.md
             - file: operating/frisbee-images.md
