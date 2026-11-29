@@ -64,6 +64,8 @@ site:
     logo_alt: SLICES-RI - FIT - R2lab
     logo_url: https://r2lab.inria.fr
     folders: true
+    # light unless the visitor picks dark, like the rest of r2lab.inria.fr
+    default_theme: light
     style: style.css
   nav:
     - title: User guide
