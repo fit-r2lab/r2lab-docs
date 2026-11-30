@@ -7,6 +7,12 @@ short_title: Frisbee image
 % sources (paths relative to ~/git, see INVENTORY.md)
 % - r2lab-imaging/frisbee/archive-notes/11-frisbee.md
 
+The boot images, their kernels and the pxelinux configs described in this page are
+kept in the [`r2lab-misc`](https://github.com/fit-r2lab/r2lab-misc) repo, in the
+[`tftpboot/`](https://github.com/fit-r2lab/r2lab-misc/tree/main/tftpboot) folder; the `frisbee` and `imagezip`
+binaries are in its
+[`frisbee-binaries-inria/`](https://github.com/fit-r2lab/r2lab-misc/tree/main/frisbee-binaries-inria) folder.
+
 ## rebuilding frisbee and imagezip for FIT
 
 *TODO*: this page needs to be updated
@@ -57,10 +63,15 @@ make -f Makefile-linux.sa WITH_CRYPTO=0
 * Quite identical - same location - same make options
 * Ignore OMF patch as the change in client.c does not apply any more
 
+(frisbee-pxe-stacks)=
 ## frisbee PXE stacks, and AHCI support
 
 Status as of 2026-10-19. The work described here was done in October 2026 to get rid of
 the need to switch node BIOS to IDE mode.
+
+Unless stated otherwise, file names and relative paths in this section refer to the
+`tftpboot/` folder of `r2lab-misc`, whose contents get deployed as `/tftpboot/` on
+the server (faraday in production).
 
 ### The 4 stacks
 
@@ -92,8 +103,9 @@ Notes:
 
 #### How rhubarbe picks a stack
 
-For a `load`/`save`, rhubarbe (`rhubarbe/node.py`, `manage_nextboot_symlink`) creates
-`pxelinux.cfg/01-<mac-with-dashes>` as a symlink to the config named by the
+For a `load`/`save`, rhubarbe (`manage_nextboot_symlink`, in `rhubarbe/node.py` of the
+`rhubarbe` repo) creates, on the server,
+`/tftpboot/pxelinux.cfg/01-<mac-with-dashes>` as a symlink to the config named by the
 `[pxelinux] frisbee_image` setting of `rhubarbe.conf`, reboots the node, and removes
 the symlink once the node's telnet is up (so the following reboot goes to `pxelinux.cfg/default`,
 which chain-loads the hard drive).
@@ -115,7 +127,7 @@ ln -s pxefrisbee-k70 01-00-03-1d-0e-75-a9    # the node's control MAC; then rebo
 * `irfs-*.igz` = gzip'd **cpio newc** archive used as initramfs
 * userland is a debian-installer initrd (busybox + udev 204 + `anna`, `hw-detect`…), from the OMF6 / NITOS days,
   with `usr/sbin/frisbee`, `usr/bin/imagezip`, `imageunzip` (static emulab binaries,
-  see `../frisbee-binaries-inria/`)
+  see the `frisbee-binaries-inria/` folder of `r2lab-misc`)
 * boot: `/init` -> busybox init -> `/etc/init.d/rcS` -> `rcS.actual` (dhcp on `control=`, syslogd, `telnetd -l /bin/ash`);
   rhubarbe then telnets in and runs `frisbee` / `imagezip`
 * the **kernel is a separate file** loaded by pxelinux; the initramfs only carries its modules
@@ -254,6 +266,7 @@ no network (module missing, NIC naming) -> no `/dev/sda` -> telnet.
 ### Deploying and testing
 
 ```bash
+cd ~/git/r2lab-misc/tftpboot/
 rsync -ai irfs-* linux-* root@preplab.pl.sophia.inria.fr:/tftpboot/
 rsync -ai pxelinux.cfg/pxefrisbee-* root@preplab.pl.sophia.inria.fr:/tftpboot/pxelinux.cfg/
 ```

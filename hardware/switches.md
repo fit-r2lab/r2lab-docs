@@ -189,8 +189,9 @@ crypto key generate dsa
 ```
 
 ### Workflow
-* All 4 config files are managed under git in the `switches/` subdir
-* running `make push-conf` pushes this onto the tftp server on faraday
+* All 4 config files are managed under git in the
+  [`switches/`](https://github.com/fit-r2lab/r2lab-misc/tree/main/switches) folder of `r2lab-misc`
+* running `make push-conf` in that folder pushes them onto the tftp server on faraday
 * then use one of these commands to fetch that config from the switch
 
 ```

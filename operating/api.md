@@ -5,8 +5,10 @@ title: The API
 # The API
 
 The REST API of the testbed manages users, slices, leases and registrations. It
-runs on `r2labapi.inria.fr`, in `/root/r2lab-api/`. For its development and
-deployment, see [](../developer/repos/r2lab-api.md).
+runs on `r2labapi.inria.fr`, in `/root/r2lab-api/`, a clone of the
+[`r2lab-api`](https://github.com/fit-r2lab/r2lab-api) repo; the relative paths
+in this page (`deploy/`, `scripts/`) refer to that folder. For its development
+and deployment, see [](../developer/repos/r2lab-api.md).
 
 ## Authentication
 
@@ -61,12 +63,15 @@ Fedora upgrades often bump the PostgreSQL major version, which makes
 the old data directory unreadable. Run these **on the VM**:
 
 ```bash
+cd /root/r2lab-api
+
 # BEFORE the Fedora upgrade — dumps the database
 deploy/pg-upgrade.sh dump
 
 # Do the Fedora upgrade (dnf system-upgrade, reboot, etc.)
 
 # AFTER the Fedora upgrade — restores into the new PostgreSQL
+cd /root/r2lab-api
 deploy/pg-upgrade.sh restore
 ```
 
@@ -78,6 +83,8 @@ Another timer, `backups-rotate.timer`, rotates these dumps twice a day, as
 configured in `deploy/backups-rotate.yaml`.
 
 ```bash
+cd /root/r2lab-api
+
 # Check backup timer status
 systemctl status r2lab-backup.timer
 
@@ -103,6 +110,8 @@ within `WARNING_DAYS` (default 4) days, asking them to renew. Running once a
 day, each member gets one reminder per day over the slice's final few days.
 
 ```bash
+cd /root/r2lab-api
+
 # Check the timer status
 systemctl status r2lab-slice-warning.timer
 
