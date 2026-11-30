@@ -2,8 +2,9 @@ version: 1
 project:
   id: r2lab-docs
   title: R2lab documentation
-  plugins:
-    - strikethrough.js
+  settings:
+    parser:
+      strikethrough: true
   toc:
     - file: index.md
     - file: user/index.md
