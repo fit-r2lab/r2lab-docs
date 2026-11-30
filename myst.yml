@@ -63,7 +63,6 @@ project:
         - file: hardware/cmc-known-issues.md
         - file: hardware/bios-settings.md
         - file: hardware/frisbee-boot-image.md
-        - file: hardware/tftpboot.md
         - file: hardware/switches.md
 site:
   template: https://github.com/flotpython/myst-theme/releases/download/custom/book-theme.zip
