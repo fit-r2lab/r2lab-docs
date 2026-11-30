@@ -11,7 +11,7 @@ run the testbed, but as it grew bigger and bigger, it has been split
 into smaller more manageable pieces and moved into a github
 organization of its own.
 
-See https://github.com/fit-r2lab for the current index of repos.
+See https://github.com/orgs/fit-r2lab/repositories for the current index of repos.
 
 % sources (paths relative to ~/git, see INVENTORY.md)
 % - r2lab-misc/README.md
