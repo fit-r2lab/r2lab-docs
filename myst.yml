@@ -42,20 +42,22 @@ project:
         - file: operating/docker-images.md
     - file: developer/index.md
       children:
-        - file: developer/repos.md
         - file: developer/auto-update.md
-        - file: developer/repos/r2lab-embedded.md
-        - file: developer/repos/rhubarbe.md
-        - file: developer/repos/r2lab-api.md
-        - file: developer/repos/r2lab-sidecar.md
-        - file: developer/repos/website.md
-        - file: developer/repos/website-raw.md
-        - file: developer/repos/r2lab-nightly.md
-        - file: developer/repos/r2lab-inventory.md
-        - file: developer/repos/r2lab-python.md
-        - file: developer/repos/r2lab-imaging.md
-        - file: developer/repos/r2lab-misc.md
-        - file: developer/repos/r2lab-docs.md
+        - file: developer/web-api-sidecar.md
+        - file: developer/repos.md
+          children:
+            - file: developer/repos/r2lab-embedded.md
+            - file: developer/repos/rhubarbe.md
+            - file: developer/repos/r2lab-api.md
+            - file: developer/repos/r2lab-sidecar.md
+            - file: developer/repos/website.md
+            - file: developer/repos/website-raw.md
+            - file: developer/repos/r2lab-nightly.md
+            - file: developer/repos/r2lab-inventory.md
+            - file: developer/repos/r2lab-python.md
+            - file: developer/repos/r2lab-imaging.md
+            - file: developer/repos/r2lab-misc.md
+            - file: developer/repos/r2lab-docs.md
     - file: hardware/index.md
       children:
         - file: hardware/cmc-device.md
