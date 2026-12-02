@@ -95,17 +95,9 @@ nodes when you are done:
 
 ```bash
 all-off
-```
-
-which is an alias for either
-
-```bash
+# which is an alias for either
 rhubarbe bye
-```
-
-or simply
-
-```bash
+# or simply
 rbye
 ```
 
@@ -125,6 +117,16 @@ for all visitors, and if you are logged in you can
 [also see this page](https://r2lab.inria.fr/run.md) that will also show you the
 state of the reservation system.
 
+Finally, the live map of the testbed is also available on its own, at
+<https://r2lab.inria.fr/iframe-livemap.md>, ready to be embedded in an iframe
+in a page of yours; like this one:
+
+```{iframe} https://r2lab.inria.fr/iframe-livemap.md
+:width: 100%
+:title: R2lab live map
+:class: livemap-frame
+```
+
 ### Selecting nodes
 
 Most of the time, you will want to manage a selected subset of nodes. There's a
@@ -142,6 +144,8 @@ nodes 1-5 33,37 ~3
 To select **all nodes**, you could do
 
 ```bash
+nodes -a
+# or equivalently
 all-nodes
 ```
 
@@ -149,7 +153,15 @@ To **remove** all nodes between 3 and 35 from your selection; same with
 `nodes-add` for **adding nodes**
 
 ```bash
+# to remove from the selection
 nodes-sub 3-35
+# or shorter
+n- 3-35
+
+# same to add
+nodes-add 15
+# or shorter
+n+ 12
 ```
 
 To see your selection, just run
@@ -171,6 +183,8 @@ nodes-restore run1
 
 ```bash
 st
+# which actually is an alias for
+rhubarbe status
 ```
 
 By default - i.e. **with no argument** - this command and most of the ones we
@@ -190,6 +204,8 @@ To turn on your selected nodes just do
 
 ```bash
 on
+# an alias for
+rhubarbe on
 ```
 
 Or again, if you want to turn on node 3 only, just do

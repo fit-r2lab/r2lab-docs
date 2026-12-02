@@ -45,3 +45,9 @@ html .font-sans {
     }
   }
 }
+
+/* the live map has a fixed size (about 630 x 430 px), while the theme gives
+   iframes a height of 60% of their width, which cuts it off */
+.livemap-frame > div {
+  padding-bottom: 450px !important;
+}
