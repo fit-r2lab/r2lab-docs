@@ -59,13 +59,27 @@ systemctl restart r2lab-api
 
 ## Fedora / PostgreSQL major upgrade
 
-Fedora upgrades often bump the PostgreSQL major version, which makes
+Fedora upgrades often bump the PostgreSQL major version, which can make
 the old data directory unreadable. Run these **on the VM**:
 
+:::{admonition} Shutdown the website
+:class: danger
+so that users don't try to do bookings from the website during the downtime,
+turn on maintenance mode on the website like so:
+
 ```bash
+# on the website box
+touch /etc/nginx/maintenance.on
+```
+
+:::
+
+```bash
+# now on the API box
 cd /root/r2lab-api
 
 # BEFORE the Fedora upgrade — dumps the database
+systemctl stop r2lab-api
 deploy/pg-upgrade.sh dump
 
 # Do the Fedora upgrade (dnf system-upgrade, reboot, etc.)
@@ -74,6 +88,17 @@ deploy/pg-upgrade.sh dump
 cd /root/r2lab-api
 deploy/pg-upgrade.sh restore
 ```
+
+:::{admonition} Restore the website
+:class: danger
+don't forget to reinstate the website once you're done
+
+```bash
+# on the website box
+touch /etc/nginx/maintenance.on
+```
+
+:::
 
 ## Database backups
 
@@ -102,6 +127,9 @@ systemctl start r2lab-api
 :::{note}
 Since 2026, slices no longer have an expiry date by default, so this feature is
 far less critical than it used to be.
+
+it could probably be torn down altogether, but since the capability to set an
+expiration date still exists, it's probably best to keep it.
 :::
 
 A systemd timer runs `scripts/warn-expiring-slices.py` once a day. It mails
