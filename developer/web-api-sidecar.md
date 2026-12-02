@@ -52,6 +52,12 @@ See also [the `r2lab-api` page](repos/r2lab-api.md).
 
 in the `r2lab.inria.fr` repo
 
+:::{note}
+When the website runs locally, the *Tutos* tab, and more generally everything
+under `/docs/`, is not accessible. To work on these, see
+[the `r2lab-docs` page](repos/r2lab-docs.md).
+:::
+
 ### the django server
 
 ```bash
