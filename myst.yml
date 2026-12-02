@@ -23,12 +23,11 @@ project:
             - file: user/nepi-ng/D-prep.md
             - file: user/nepi-ng/troubleshooting.md
             - file: user/nepi-ng/real-scale.md
+        - file: user/docker-images.md
         - file: user/offering-5g.md
-        - title: Resources
-          children:
-            - file: user/resources/faq.md
-            - file: user/resources/youtube.md
-            - file: user/resources/notebooks.md
+        - file: user/resources/faq.md
+        - file: user/resources/youtube.md
+        - file: user/resources/notebooks.md
     - file: operating/index.md
       children:
         - file: operating/architecture.md

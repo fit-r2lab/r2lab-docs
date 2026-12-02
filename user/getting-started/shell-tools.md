@@ -346,6 +346,11 @@ The image file ends up in your slice's home directory, under a temporary name
 starting in `saving__`; if you need to publish these into the common repository
 `/var/lib/rhubarbe-images`, get in touch with the admins, who can grant you the
 right to use `rhubarbe-share` (not documented here).
+
+:::{seealso}
+Nodes can also run docker containers instead of a regular image, see
+[Docker images](../docker-images.md).
+:::
 :::::
 
 :::::{tab-item} PHONES
