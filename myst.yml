@@ -69,6 +69,9 @@ site:
   template: https://github.com/flotpython/myst-theme/releases/download/custom/book-theme.zip
   title: R2lab docs
   options:
+    # without this the theme downloads https://mystmd.org/favicon.ico at build
+    # time, and a hiccup on that request makes the whole build fail
+    favicon: assets/logos/r2lab-icon-square.png
     logo: assets/logo.svg
     logo_alt: SLICES-RI - FIT - R2lab
     logo_url: https://r2lab.inria.fr
