@@ -34,6 +34,10 @@ PUBLISH_PATH=${PUBLISH_PATH:-/var/www/r2lab-docs}
 
 rm -rf _build
 npm ci
+# production follows the latest mystmd, whatever version the lock file pins;
+# --no-save leaves package.json and package-lock.json untouched
+npm install --no-save mystmd@latest
+npx myst --version
 npm run build:prod
 
 # sanity check, so that a broken build never wipes the published site
