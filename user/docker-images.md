@@ -58,11 +58,11 @@ There are two families of images.
   `quay.io/centos/centos:stream9`. Docker Hub is reached through a cache run by
   the testbed, so the popular images are quick to pull.
 * **Local images**, that are stored in the registry of the testbed,
-  `registry.pl.sophia.inria.fr`. This is where the images go when you
-  [save them](#tab-docker-save) yourself, in the `r2lab` namespace of that
+  `images.theblueprintfactory.org`. This is where the images go when you
+  [save them](#tab-docker-save) yourself, under `r2lab/<your-slice>/` in that
   registry.
 
-The `images` subcommand lists the local ones
+The `images` subcommand lists the local ones, those of all slices included
 
 ```bash
 rhubarbe docker images
@@ -90,22 +90,44 @@ Just like `rload` for regular images, `rhubarbe docker load` acts on your select
 nodes, or on the nodes that you list. The `-i` option names the container image
 to run.
 
-**A global image**
+#### How a short name is resolved
+
+With a short name like `-i ubuntu`, the first match wins, in this order:
+
+1. **your own** local image: `r2lab/<your-slice>/ubuntu` in the registry of the
+   testbed (for root, the slice name is `r2lab-admin`);
+1. a **shared** local image: `r2lab/ubuntu` in that same registry;
+1. the image on **Docker Hub**, reached through the cache of the testbed.
+
+The command tells you when it picks a local image. Without a tag, `:latest` is
+meant, at each of these steps.
+
+#### Getting the Docker Hub image when a local one has the same name
+
+If you have saved an image as `ubuntu`, then `-i ubuntu` means **yours**. To get
+the Docker Hub one, give its full name
 
 ```bash
-rhubarbe docker load -i ubuntu 12-15
+rhubarbe docker load -i docker.io/library/ubuntu 12-15
+```
+
+Official images like `ubuntu` or `fedora` are under `docker.io/library/`; the
+others are under their own name, e.g. `docker.io/jupyter/base-notebook`. They
+still go through the cache.
+
+#### Naming an image precisely
+
+```bash
+# an image from quay.io
 rhubarbe docker load -i quay.io/centos/centos:stream9 12-15
+# another slice's image
+rhubarbe docker load -i other-slice/my-image 12-15
+# a full local reference, as printed by 'rhubarbe docker images'
+rhubarbe docker load -i images.theblueprintfactory.org/r2lab/my-slice/my-image 12-15
 ```
 
-**A local image**, from the registry of the testbed
-
-```bash
-rhubarbe docker load -i registry.pl.sophia.inria.fr/r2lab/my-image 12-15
-```
-
-The registry and the `r2lab` namespace can be omitted: with `-i my-image`, the
-local registry is tried first, and if it has no such image, the name is looked up
-on Docker Hub. The command tells you how it resolved the name.
+If the other slice name contains a dot, write
+`-i r2lab/other.slice/my-image`.
 
 ### What happens
 
@@ -115,8 +137,7 @@ Very roughly, for each node:
    node reboots, and this is the longest step; the default host image has
    docker, and `--host-image podman` selects the one with podman, based on
    fedora;
-1. once the node has booted, its docker engine is set up to use the local
-   registry and the cache;
+1. once the node has booted, its docker engine is set up to use the cache;
 1. the container image is pulled;
 1. the container is started; it shares the network of the node, so that
    `ssh fit12` lands **in the container**. If the image has no `ssh` server, one
@@ -159,8 +180,24 @@ rhubarbe docker save 12 -o my-image
 ```
 
 This commits the container as it is now, and pushes it as
-`registry.pl.sophia.inria.fr/r2lab/my-image`. If that image already exists, you
-are asked for confirmation before it is overwritten, unless you add `-y`.
+`images.theblueprintfactory.org/r2lab/my-slice/my-image`. If that image
+already exists, you are asked for confirmation before it is overwritten, unless
+you add `-y`.
+
+#### Tags
+
+A name can carry a tag, as in `my-image:2026-12-08`; without one, `:latest` is
+meant. Repeat `-o` to give the same image several names, typically to keep a
+dated version that is also the latest one
+
+```bash
+rhubarbe docker save 12 -o my-image:2026-12-08 -o my-image
+```
+
+If you save with a dated tag only, `-i my-image` will not find it, as this means
+`my-image:latest`.
+
+#### After saving
 
 You can check that it is there
 
@@ -175,8 +212,9 @@ rhubarbe docker load -i my-image 13-15
 ```
 
 :::{warning}
-The `r2lab` namespace is shared by all the users of the testbed: anyone with a
-lease can overwrite the images in there, so use names that are specific enough.
+The `r2lab` namespace is shared by all the users of the testbed: the slice name
+keeps your images apart, but does not protect them, as anyone with a lease can
+overwrite any image in there.
 Images cannot be removed by users, ask the admins if you need one deleted.
 :::
 :::::
