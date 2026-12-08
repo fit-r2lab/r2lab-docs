@@ -15,7 +15,8 @@ the very same rhubarbe code as the rhubarbe services, as maintained by
 `r2lab-embedded/services/run-updates.sh`. Do not use a git or pypi
 dependency for it: that would pin a separate copy that could diverge.
 
-The units put `.venv/bin` first in their `PATH`, so that the forked
+The units start their code with `uv run --frozen`, which syncs the `.venv` if
+needed, and puts `.venv/bin` first in the `PATH`, so that the forked
 `rhubarbe bye` is the one from this environment.
 
 ## Deployment
