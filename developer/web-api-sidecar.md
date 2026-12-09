@@ -67,12 +67,24 @@ source .venv/bin/activate
 uv run python manage.py runserver 10001
 ```
 
-The config that says to use the local sidecar is in `django/r2lab/settings.py`;  
-it can be overridden by redefining the `SIDECAR` env. variable, e.g.:
+The config that says to use the local API and sidecar is in
+`django/r2lab/settings.py`; each can be overridden by redefining an env.
+variable:
+
+| env. variable | overrides | default in devel mode |
+|---|---|---|
+| `R2LABAPI` | the url of the `r2lab-api` server | `http://localhost:9999/` |
+| `SIDECAR` | the url of the `r2lab-sidecar` server | `ws://localhost:10000/` |
+
+This is useful e.g. to run a local django server against the production
+services:
 
 ```bash
-export SIDECAR=wss://localhost:
+export R2LABAPI=https://r2labapi.inria.fr/
+export SIDECAR=wss://r2lab-sidecar.inria.fr/
 ```
+
+The urls actually in use are displayed when the django server starts.
 
 ### the react part
 
