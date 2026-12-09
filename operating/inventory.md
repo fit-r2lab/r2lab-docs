@@ -26,6 +26,14 @@ the testbed needs to be reconfigured.
 
 See also [](sources-of-truth.md) for the big picture.
 
+:::{note} The livemap is not generated from the inventory
+The positions of the nodes on the livemap of the website, and what each cell
+holds (a regular node or a square-rendered item), are hard-coded in the
+JavaScript code; so is the list of empty slots. They are **not** derived from
+the inventory: after changing the layout of the room, that code may need to be
+edited by hand too. See [](../developer/repos/website.md).
+:::
+
 ## The data files
 
 | file | describes | how to change it |
@@ -174,7 +182,7 @@ git push
 ```
 
 :::{important} About propagation
-The new configuration is applied by `run-updates` on each box, which runs every
+The new configuration is applied by [`run-updates`](../developer/auto-update.md#updates) on each box, which runs every
 5 minutes, and `dnsmasq` may take a bit longer to settle; so please be patient.
 :::
 
